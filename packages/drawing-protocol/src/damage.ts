@@ -1,4 +1,4 @@
-import { multiply, transformRect, unionBounds } from "@lonyi/lloom-scene";
+import { multiply, transformRect, unionBounds } from "./geometry.js";
 import type { Command, DisplayList, Matrix, Rect } from "./index.js";
 
 function footprint(cmd: Command): Rect | undefined {

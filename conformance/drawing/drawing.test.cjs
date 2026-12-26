@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const { readDocument } = require("@lonyi/lloom-core");
 const { compileScene, createSceneCompiler, createSceneIndex } = require("@lonyi/lloom-scene");
 const { compileDrawing, createDrawingCompiler, decodeDrawing, encodeDrawing } = require("@lonyi/lloom-drawing");
+const protocol = require("@lonyi/lloom-drawing-protocol");
 const { renderDrawingSvg } = require("@lonyi/lloom-renderer-svg");
 
 const geometry = fs.readFileSync("conformance/drawing/geometry.lloom", "utf8");
@@ -52,4 +53,23 @@ test("reused drawing primitives match clean compilation after moving a sibling",
   assert.equal(changed.children[0].children[0], original.children[0].children[0]);
   assert.notEqual(changed.children[0].children[1], original.children[0].children[1]);
   assert.deepEqual(lower(changed), compileDrawing(compileScene(doc, options)));
+});
+
+test("the protocol computes damage in display coordinates and keeps existing exports", () => {
+  assert.equal(decodeDrawing, protocol.decodeDrawing);
+  assert.equal(encodeDrawing, protocol.encodeDrawing);
+  const display = {
+    format: "lloom-drawing", version: 1, viewport: [0, 0, 40, 40],
+    commands: [
+      { op: "save" },
+      { op: "transform", matrix: [1, 0, 0, 1, 10, 11] },
+      { op: "transform", matrix: [0, 1, -1, 0, 0, 0] },
+      { op: "drawRect", rect: [1, 2, 3, 4], radius: 0,
+        paint: { fill: [0, 0, 0, 1], stroke: null, width: 0, cap: "butt", join: "miter", dash: [] } },
+      { op: "restore" },
+    ],
+  };
+  const next = structuredClone(display);
+  next.commands[3].rect[0] += 2;
+  assert.deepEqual(protocol.drawingDamage(display, next), [4, 12, 4, 5]);
 });

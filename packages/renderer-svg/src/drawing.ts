@@ -1,4 +1,4 @@
-import { validateDrawing, type Color, type DisplayList, type Paint } from "@lonyi/lloom-drawing";
+import { validateDrawing, type Color, type DisplayList, type Paint } from "@lonyi/lloom-drawing-protocol";
 import { NAMESPACE } from "./render.js";
 
 function textEscape(text: string) {

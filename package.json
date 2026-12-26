@@ -16,9 +16,10 @@
   },
   "devDependencies": {
     "@lonyi/lloom-core": "0.13.0",
-    "@lonyi/lloom-drawing": "1.0.1",
-    "@lonyi/lloom-renderer-canvas": "0.1.1",
-    "@lonyi/lloom-renderer-svg": "0.6.4",
+    "@lonyi/lloom-drawing": "1.0.2",
+    "@lonyi/lloom-drawing-protocol": "0.1.0",
+    "@lonyi/lloom-renderer-canvas": "0.1.2",
+    "@lonyi/lloom-renderer-svg": "0.6.5",
     "@lonyi/lloom-scene": "0.3.0",
     "esbuild": "0.25.12",
     "playwright": "1.59.1",

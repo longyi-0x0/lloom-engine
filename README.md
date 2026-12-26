@@ -4,7 +4,8 @@ lloom 的绘制与渲染引擎。它将 [lloom-lang](https://github.com/longyi-0
 
 | 目录 | 职责 |
 | --- | --- |
-| [packages/drawing](packages/drawing/) | 编译场景图，验证和读写绘制指令 |
+| [packages/drawing](packages/drawing/) | 将场景图编译为绘制指令，并保留原有的协议导出 |
+| [packages/drawing-protocol](packages/drawing-protocol/) | 绘制指令类型、验证、编解码和局部重绘计算 |
 | [packages/renderer-svg](packages/renderer-svg/) | SVG 输出和图层、状态视图 |
 | [packages/renderer-canvas](packages/renderer-canvas/) | Canvas 2D 绘制和局部重绘 |
 | [native/renderer-rust](native/renderer-rust/) | 原生 PNG 渲染 |
@@ -32,7 +33,7 @@ pnpm run test:conformance
 pnpm run benchmark
 ```
 
-三个 TypeScript 包保留现有的 `@lonyi/lloom-*` 包名，并提供 ESM、CommonJS 与 TypeScript 声明。独立开发时从 npm 安装 Core 和 Scene，本仓库内的依赖链接到对应包的本地源码构建产物。
+TypeScript 包提供 ESM、CommonJS 与 TypeScript 声明。Canvas 运行时只依赖 Drawing Protocol，可以直接播放已经生成的绘制指令。SVG 的文档级 API 仍使用 Core 和 Scene。独立开发时从 npm 安装 Core 和 Scene，本仓库内的依赖链接到对应包的本地构建产物。
 
 ## 源码及许可证
 

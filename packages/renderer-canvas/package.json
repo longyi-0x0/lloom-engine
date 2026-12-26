@@ -1,6 +1,6 @@
 {
   "name": "@lonyi/lloom-renderer-canvas",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Canvas 2D renderer for lloom",
   "license": "MIT",
   "type": "module",
@@ -10,7 +10,7 @@
     "directory": "packages/renderer-canvas"
   },
   "dependencies": {
-    "@lonyi/lloom-drawing": "1.0.1"
+    "@lonyi/lloom-drawing-protocol": "0.1.0"
   },
   "exports": {
     ".": {

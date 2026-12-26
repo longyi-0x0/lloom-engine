@@ -1,4 +1,4 @@
-import { drawingDamage, validateDrawing, type Color, type Command, type DisplayList, type Paint, type Segment } from "@lonyi/lloom-drawing";
+import { drawingDamage, validateDrawing, type Color, type Command, type DisplayList, type Paint, type Segment } from "@lonyi/lloom-drawing-protocol";
 
 export interface CanvasOptions {
   pixelRatio?: number;

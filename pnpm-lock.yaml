@@ -12,13 +12,16 @@ importers:
         specifier: 0.13.0
         version: 0.13.0
       '@lonyi/lloom-drawing':
-        specifier: 1.0.1
+        specifier: 1.0.2
         version: link:packages/drawing
+      '@lonyi/lloom-drawing-protocol':
+        specifier: 0.1.0
+        version: link:packages/drawing-protocol
       '@lonyi/lloom-renderer-canvas':
-        specifier: 0.1.1
+        specifier: 0.1.2
         version: link:packages/renderer-canvas
       '@lonyi/lloom-renderer-svg':
-        specifier: 0.6.4
+        specifier: 0.6.5
         version: link:packages/renderer-svg
       '@lonyi/lloom-scene':
         specifier: 0.3.0
@@ -35,6 +38,9 @@ importers:
 
   packages/drawing:
     dependencies:
+      '@lonyi/lloom-drawing-protocol':
+        specifier: 0.1.0
+        version: link:../drawing-protocol
       '@lonyi/lloom-scene':
         specifier: 0.3.0
         version: 0.3.0
@@ -42,20 +48,22 @@ importers:
         specifier: 2.6.0
         version: 2.6.0
 
+  packages/drawing-protocol: {}
+
   packages/renderer-canvas:
     dependencies:
-      '@lonyi/lloom-drawing':
-        specifier: 1.0.1
-        version: link:../drawing
+      '@lonyi/lloom-drawing-protocol':
+        specifier: 0.1.0
+        version: link:../drawing-protocol
 
   packages/renderer-svg:
     dependencies:
       '@lonyi/lloom-core':
         specifier: 0.13.0
         version: 0.13.0
-      '@lonyi/lloom-drawing':
-        specifier: 1.0.1
-        version: link:../drawing
+      '@lonyi/lloom-drawing-protocol':
+        specifier: 0.1.0
+        version: link:../drawing-protocol
       '@lonyi/lloom-scene':
         specifier: 0.3.0
         version: 0.3.0
