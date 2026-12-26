@@ -1,0 +1,27 @@
+{
+  "name": "lloom-engine",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm run build && pnpm -r run typecheck",
+    "test": "pnpm run build && node --test conformance/drawing/*.test.cjs",
+    "test:conformance": "pnpm run build && node conformance/drawing/run.mjs",
+    "test:pack": "node conformance/drawing/package.mjs",
+    "benchmark": "pnpm run build && node benchmarks/drawing.mjs"
+  },
+  "devDependencies": {
+    "@lonyi/lloom-core": "0.13.0",
+    "@lonyi/lloom-drawing": "1.0.1",
+    "@lonyi/lloom-renderer-canvas": "0.1.1",
+    "@lonyi/lloom-renderer-svg": "0.6.4",
+    "@lonyi/lloom-scene": "0.3.0",
+    "esbuild": "0.25.12",
+    "playwright": "1.59.1",
+    "typescript": "5.9.3"
+  }
+}
