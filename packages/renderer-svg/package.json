@@ -1,6 +1,6 @@
 {
   "name": "@lonyi/lloom-renderer-svg",
-  "version": "0.6.5",
+  "version": "0.6.6",
   "description": "Native SVG renderer for lloom designs",
   "license": "MIT",
   "type": "module",
@@ -10,9 +10,9 @@
     "directory": "packages/renderer-svg"
   },
   "dependencies": {
-    "@lonyi/lloom-core": "0.13.0",
-    "@lonyi/lloom-scene": "0.3.0",
-    "@lonyi/lloom-drawing-protocol": "0.1.0"
+    "@lonyi/lloom-core": "0.13.1",
+    "@lonyi/lloom-scene": "0.3.1",
+    "@lonyi/lloom-drawing-protocol": "0.1.1"
   },
   "exports": {
     ".": {

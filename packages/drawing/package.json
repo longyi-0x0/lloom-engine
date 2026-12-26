@@ -1,6 +1,6 @@
 {
   "name": "@lonyi/lloom-drawing",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Portable drawing commands for lloom",
   "license": "MIT",
   "type": "module",
@@ -10,8 +10,8 @@
     "directory": "packages/drawing"
   },
   "dependencies": {
-    "@lonyi/lloom-drawing-protocol": "0.1.0",
-    "@lonyi/lloom-scene": "0.3.0",
+    "@lonyi/lloom-drawing-protocol": "0.1.1",
+    "@lonyi/lloom-scene": "0.3.1",
     "svgpath": "2.6.0"
   },
   "exports": {
